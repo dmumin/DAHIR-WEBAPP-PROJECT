@@ -54,6 +54,20 @@ To get this project up and running on your local machine, follow these steps:
     mvn install
     ```
 
+### Packaging regression test
+
+Run `bash tests/package-war.sh` to build the WAR and check that it contains the
+homepage and deployment descriptor. The test requires a JDK (including `jar`)
+and Maven on `PATH`. To test a specific Maven installation, set `MVN`:
+
+```bash
+MVN=/path/to/apache-maven-3.8.8/bin/mvn bash tests/package-war.sh
+```
+
+This is a regression check for Maven 3.8.8 with Java 17: without the explicitly
+versioned WAR plugin, Maven selects plugin 2.2, which fails during packaging with
+`Cannot access defaults field of Properties` and produces no deployable WAR.
+
 <br>
 
 ## Contact
